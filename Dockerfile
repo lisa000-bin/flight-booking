@@ -2,13 +2,13 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Копируем package.json и устанавливаем зависимости ПЕРВЫМИ (кэш слоёв)
 COPY package*.json ./
 RUN npm install --production=false
 
-# Копируем остальной код
 COPY . .
 
-EXPOSE 3001
+RUN npx prisma generate
 
-CMD ["sh", "-c", "chmod +x prisma/migrate.sh && ./prisma/migrate.sh && npm start"]
+EXPOSE 3000
+
+CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]
