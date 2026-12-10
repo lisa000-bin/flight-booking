@@ -1,0 +1,12 @@
+﻿const router = require('express').Router();
+const ctrl = require('../controllers/flightController');
+const auth = require('../middleware/auth');
+const rbac = require('../middleware/rbac');
+const validate = require('../middleware/validate');
+const { createFlightSchema } = require('../validators/schemas');
+router.get('/', ctrl.list);
+router.post('/', auth, rbac('ADMIN'), validate(createFlightSchema), ctrl.create);
+router.get('/:id', ctrl.getOne);
+router.put('/:id', auth, rbac('ADMIN'), ctrl.update);
+router.delete('/:id', auth, rbac('ADMIN'), ctrl.remove);
+module.exports = router;
