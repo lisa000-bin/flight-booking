@@ -48,7 +48,7 @@ const options = {
       }
     }
   },
-  apis: ['./src/routes/*.js']
+apis: ['./src/routers/*.js']
 };
 
 module.exports = swaggerJsdoc(options);
